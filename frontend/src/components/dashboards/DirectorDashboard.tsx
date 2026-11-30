@@ -393,47 +393,6 @@ export default function DirectorDashboard() {
             ))}
           </section>
 
-          <section aria-label="Quick actions" className="space-y-3">
-            <div>
-              <h2 className="text-base font-semibold text-slate-900">Quick Actions</h2>
-              <p className="mt-0.5 text-xs text-slate-500">Quick access to travel requests</p>
-            </div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => navigate("/dashboard/new-request")}
-                className="group flex items-center justify-between gap-4 rounded-xl border border-[#DCE7F8] bg-white p-4 text-left shadow-sm transition hover:border-[#B8CCF3] hover:bg-[#F0F5FF]/60 hover:shadow-md"
-              >
-                <span className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F0FF] text-[#4F83F1]">
-                    <PlusCircle size={21} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-slate-800">New Request</span>
-                    <span className="mt-0.5 block text-xs text-slate-500">Create a new travel request</span>
-                  </span>
-                </span>
-                <ArrowRight size={18} className="shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-[#4F83F1]" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate("/dashboard/my-requests")}
-                className="group flex items-center justify-between gap-4 rounded-xl border border-[#DCE7F8] bg-white p-4 text-left shadow-sm transition hover:border-[#B8CCF3] hover:bg-[#F0F5FF]/60 hover:shadow-md"
-              >
-                <span className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F0FF] text-[#4F83F1]">
-                    <ClipboardList size={21} />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-slate-800">My Requests</span>
-                    <span className="mt-0.5 block text-xs text-slate-500">View your submitted requests</span>
-                  </span>
-                </span>
-                <ArrowRight size={18} className="shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-[#4F83F1]" />
-              </button>
-            </div>
-          </section>
-
           <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(300px,0.9fr)]">
           <section className="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_3px_12px_rgba(25,65,120,0.05)]">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:px-5">
