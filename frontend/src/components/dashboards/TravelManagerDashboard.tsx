@@ -358,47 +358,7 @@ export default function TravelManagerDashboard() {
             })}
           </div>
 
-          {/* Quick Actions */}
-          <section aria-label="Quick actions" className="space-y-3">
-            <div>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Quick Actions</h2>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                Quickly access travel request options.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => navigate("/dashboard/new-request")}
-                className="group flex min-w-0 items-center gap-3 rounded-xl border border-[#DCE7F8] bg-white p-4 text-left shadow-sm transition hover:border-[#B8CCF3] hover:bg-[#F7FAFF] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B96E8] dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-800 dark:hover:bg-slate-800"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F0FF] text-[#4F83F1] dark:bg-blue-400/10 dark:text-[#6B96E8]">
-                  <PlusCircle size={20} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-slate-900 dark:text-white">New Request</span>
-                  <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">Create a new travel request</span>
-                </span>
-                <span className="text-lg text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#4F83F1]">→</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigate("/dashboard/my-requests")}
-                className="group flex min-w-0 items-center gap-3 rounded-xl border border-[#DCE7F8] bg-white p-4 text-left shadow-sm transition hover:border-[#B8CCF3] hover:bg-[#F7FAFF] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B96E8] dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-800 dark:hover:bg-slate-800"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E8F0FF] text-[#4F83F1] dark:bg-blue-400/10 dark:text-[#6B96E8]">
-                  <ClipboardList size={20} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-slate-900 dark:text-white">My Requests</span>
-                  <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">View and track travel requests</span>
-                </span>
-                <span className="text-lg text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#4F83F1]">→</span>
-              </button>
-            </div>
-          </section>
-
+        
           {/* Notifications + live request status overview */}
           <div className="grid grid-cols-1 items-stretch gap-3 xl:grid-cols-[0.82fr_1.18fr]">
             <section className="h-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
