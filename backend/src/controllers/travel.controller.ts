@@ -63,8 +63,9 @@ export const createRequest = async (req: Request, res: Response) => {
         return res.status(400).json({ error: "Selected HOD does not match your department." });
       }
     }
-const director = await prisma.user.findUnique({
-  where: { email: "directorpage@deepiping.com" },
+const director = await prisma.user.findFirst({
+  where: { role: "DIRECTOR", isApproved: true },
+  orderBy: { createdAt: "asc" },
 });
     if (!director) return res.status(400).json({ error: "Configured Director account not found" });
 
