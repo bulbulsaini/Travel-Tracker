@@ -1,4 +1,3 @@
-
 import axios from "axios";
 
 const api = axios.create({
@@ -31,8 +30,8 @@ api.interceptors.response.use(
       localStorage.removeItem("token");
       localStorage.removeItem("user");
 
-      if (window.location.pathname !== "/login") {
-        window.location.href = "/login";
+      if (window.location.pathname !== `${import.meta.env.BASE_URL}login`) {
+        window.location.href = `${import.meta.env.BASE_URL}login`;
       }
     }
 
