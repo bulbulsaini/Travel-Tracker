@@ -34,7 +34,7 @@ jobs:
         working-directory: frontend
         env:
           GITHUB_PAGES: "true"
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_API_URL: https://travel-tracker-backend-1.onrender.com
         run: npm run build
 
       - name: Support page refresh on app routes
