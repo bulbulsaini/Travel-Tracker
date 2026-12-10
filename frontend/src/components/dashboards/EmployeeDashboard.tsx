@@ -2,18 +2,19 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react
 import { useNavigate } from "react-router-dom";
 import {
   ArrowRight, CalendarDays, CheckCircle2, PlusCircle, Clock3,
-  FileText, MapPin, Plane, RefreshCw, Sun, Moon as MoonIcon, XCircle, Briefcase, Bell,
+  FileText, MapPin, Plane, RefreshCw, Sun, Moon as MoonIcon, XCircle, Briefcase,
 } from "lucide-react";
 import { format } from "date-fns";
 import api from "../../lib/api";
+import NotificationBell from "../ui/NotificationBell";
 import { TravelRequest } from "../../types";
 import { useAuth } from "../../hooks/useAuth";
 import { useTheme } from "../../hooks/useTheme";
 
 function TravelBanner({ children }: { children: ReactNode }) {
   return (
-    <section className="relative isolate flex min-h-[142px] items-center overflow-hidden rounded-2xl border border-[#DCE7F8] bg-gradient-to-r from-[#F0F5FF] via-[#F7FAFF] to-[#EAF1FF] px-4 py-3 sm:px-6 sm:py-4">
-      <div className="pointer-events-none absolute inset-0 z-0 opacity-[0.22]" aria-hidden="true">
+    <section className="relative isolate z-20 flex min-h-[142px] items-center rounded-2xl border border-[#DCE7F8] bg-gradient-to-r from-[#F0F5FF] via-[#F7FAFF] to-[#EAF1FF] px-4 py-3 sm:px-6 sm:py-4">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl z-0 opacity-[0.22]" aria-hidden="true">
         <svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMid slice" className="h-full w-full">
           <defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#C9DAF8"/><stop offset="1" stopColor="#f5faff"/></linearGradient></defs>
           <rect width="1200" height="180" fill="url(#sky)" />
@@ -137,6 +138,7 @@ export default function EmployeeDashboard() {
           </div>
 
           <div className="flex items-center justify-end gap-2">
+            <NotificationBell />
             <button
               type="button"
               onClick={() => void loadRequests()}
@@ -170,63 +172,6 @@ export default function EmployeeDashboard() {
 
       <div className="grid min-w-0 grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(275px,1fr)] xl:gap-5">
         <div className="flex min-w-0 flex-col gap-4">
-      <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_3px_12px_rgba(25,65,120,0.05)] dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0F5FF] text-[#4F83F1] dark:bg-blue-950">
-            <Bell size={19} />
-          </span>
-          <div>
-            <h2 className="text-base font-semibold">Notifications</h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Updates based on your travel request statuses
-            </p>
-          </div>
-        </div>
-        {requests.length === 0 ? (
-          <div className="px-4 py-5 text-sm text-slate-500 dark:text-slate-400">
-            {loading ? "Checking for updates…" : "No request updates yet."}
-          </div>
-        ) : (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800">
-            {requests
-              .filter((request) => ["APPROVED", "REJECTED"].includes(request.status) || request.status.startsWith("PENDING"))
-              .slice(0, 3)
-              .map((request) => {
-                const approved = request.status === "APPROVED";
-                const rejected = request.status === "REJECTED";
-                const statusText = approved
-                  ? "Your travel request has been approved."
-                  : rejected
-                    ? "Your travel request was rejected."
-                    : request.status === "PENDING_HOD"
-                      ? "Your travel request is awaiting HOD approval."
-                      : request.status === "PENDING_DIRECTOR"
-                        ? "Your travel request is awaiting Director approval."
-                        : "Your travel request is awaiting Travel Manager processing.";
-                return (
-                  <button
-                    type="button"
-                    key={request.id}
-                    onClick={() => navigate(`/dashboard/request/${request.id}`)}
-                    className="flex w-full items-start gap-3 px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/50"
-                  >
-                    <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${approved ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950" : rejected ? "bg-rose-50 text-rose-600 dark:bg-rose-950" : "bg-amber-50 text-amber-600 dark:bg-amber-950"}`}>
-                      {approved ? <CheckCircle2 size={17} /> : rejected ? <XCircle size={17} /> : <Clock3 size={17} />}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium text-slate-800 dark:text-slate-100">{statusText}</span>
-                      <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-slate-400">
-                        {request.fromLocation} → {request.toLocation}
-                      </span>
-                    </span>
-                    <ArrowRight size={16} className="mt-1 shrink-0 text-slate-400" />
-                  </button>
-                );
-              })}
-          </div>
-        )}
-      </section>
-
 
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_3px_12px_rgba(25,65,120,0.05)] dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col gap-3 border-b border-slate-100 px-4 py-3 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
