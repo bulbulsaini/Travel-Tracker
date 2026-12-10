@@ -19,12 +19,14 @@ import {
   updateRequest,
   deleteRequest,
   getTravelHistory,
+  getOverlaps,
 } from "../controllers/travel.controller";
 
 const router = Router();
 router.use(authenticate);
 
 router.get("/hods", getHODs);
+router.get("/overlaps", getOverlaps);
 router.get("/my", getMyRequests);
 router.get("/history", getTravelHistory);
 router.post("/", authorize("EMPLOYEE", "HOD"), createRequest);
