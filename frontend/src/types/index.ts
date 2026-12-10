@@ -1,4 +1,3 @@
-
 export type Role =
   | "EMPLOYEE"
   | "HOD"
@@ -56,6 +55,7 @@ export interface TravelRequest {
   status: RequestStatus;
 
   ticketFile?: string | null;
+  ticketWarnings?: string[];
   ticketUploadedAt?: string | null;
 
   hodComment?: string | null;
