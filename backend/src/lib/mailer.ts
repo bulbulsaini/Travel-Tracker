@@ -14,6 +14,12 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+// A failed or slow email must not fail the request that triggered it.
+const deliver = transporter.sendMail.bind(transporter);
+transporter.sendMail = (async (options: any) => {
+  deliver(options).catch((err: any) => console.error("Email failed:", err.message));
+}) as any;
+
 const baseTemplate = (headerColor: string, headerLabel: string, content: string) => `
 <!DOCTYPE html>
 <html>
