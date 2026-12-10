@@ -781,7 +781,7 @@ export default function TravelManagerDashboard() {
                           <td className="px-4 py-3"><p className="text-xs font-semibold text-slate-800 dark:text-slate-100">{r.employeeName || "—"}</p><p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">{r.department || "—"}</p></td>
                           <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-700 dark:text-slate-200">{r.fromLocation || "—"} <Plane size={12} className="mx-1 inline text-[#6B96E8]" /> {r.toLocation || "—"}</td>
                           <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-600 dark:text-slate-300">{safeFormat(r.fromDate, "dd MMM")} – {safeFormat(r.toDate, "dd MMM yyyy")}</td>
-                          <td className="px-4 py-3">{r.ticketFile ? <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300"><CheckCircle size={12} /> Uploaded</span> : <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-700 dark:bg-amber-400/10 dark:text-amber-300"><Clock size={12} /> Awaiting employee</span>}</td>
+                          <td className="px-4 py-3">{r.ticketFile ? <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300"><CheckCircle size={12} /> Uploaded</span> : <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-700 dark:bg-amber-400/10 dark:text-amber-300"><Clock size={12} /> Awaiting employee</span>}{!!r.ticketWarnings?.length && <ul role="alert" className="mt-1.5 max-w-xs list-disc pl-4 text-[11px] text-amber-700 dark:text-amber-300">{r.ticketWarnings.map((w) => <li key={w}>{w}</li>)}</ul>}</td>
                           <td className="px-4 py-3">{r.ticketFile ? <a href={r.ticketFile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-medium text-[#4F83F1] hover:text-[#3F73DF] dark:text-[#6B96E8]"><FileText size={14} /> {ticketName}</a> : <span className="text-xs text-slate-400">Not uploaded</span>}</td>
                           <td className="px-4 py-3"><div className="flex items-center gap-2">{r.ticketFile && <><a href={r.ticketFile} target="_blank" rel="noopener noreferrer" title="View ticket" aria-label={`View ${ticketName}`} className="rounded-md border border-slate-200 p-2 text-[#4F83F1] transition hover:bg-[#F0F5FF] dark:border-slate-700 dark:text-[#6B96E8] dark:hover:bg-slate-800"><Eye size={14} /></a><a href={r.ticketFile} download={ticketName} title="Download ticket" aria-label={`Download ${ticketName}`} className="rounded-md border border-slate-200 p-2 text-[#4F83F1] transition hover:bg-[#F0F5FF] dark:border-slate-700 dark:text-[#6B96E8] dark:hover:bg-slate-800"><Download size={14} /></a></>}<button type="button" onClick={() => { setModal(r); setComment(""); }} disabled={!r.ticketFile} className="whitespace-nowrap rounded-md bg-[#4F83F1] px-3 py-2 text-[11px] font-semibold text-white transition hover:bg-[#3F73DF] disabled:cursor-not-allowed disabled:opacity-40">Process</button></div></td>
                         </tr>;
@@ -898,6 +898,15 @@ export default function TravelManagerDashboard() {
                   </div>
                 </div>
               </section>
+
+              {!!modal.ticketWarnings?.length && (
+                <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+                  <div className="font-semibold">⚠️ Check this ticket before processing</div>
+                  <ul className="mt-1 list-disc pl-5">
+                    {modal.ticketWarnings.map((w) => <li key={w}>{w}</li>)}
+                  </ul>
+                </div>
+              )}
 
               {/* Approval progress */}
               <section className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
