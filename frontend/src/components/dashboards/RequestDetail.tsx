@@ -1,5 +1,3 @@
-
-
 import { useCallback, useEffect, useState } from "react";
 
 import { useParams, useNavigate } from "react-router-dom";
@@ -142,13 +140,17 @@ export default function RequestDetail() {
 
     try {
 
-      await api.post(`/travel/${req.id}/upload-ticket`, formData, {
+      const { data } = await api.post(`/travel/${req.id}/upload-ticket`, formData, {
 
         headers: { "Content-Type": "multipart/form-data" },
 
       });
 
-      toast.success("Travel ticket uploaded successfully.");
+      if (data.ticketWarnings?.length) {
+        toast("Ticket uploaded with warnings. Please check them below.", { icon: "⚠️", duration: 6000 });
+      } else {
+        toast.success("Travel ticket uploaded successfully.");
+      }
 
       await fetchRequest(true);
 
@@ -680,6 +682,14 @@ export default function RequestDetail() {
 
             <div className="p-4 sm:p-5">
 
+              {req.ticketFile && !!req.ticketWarnings?.length && (
+                <div role="alert" className="mb-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+                  <div className="font-semibold">⚠️ Ticket warnings</div>
+                  <ul className="mt-1 list-disc pl-5">
+                    {req.ticketWarnings.map((w) => <li key={w}>{w}</li>)}
+                  </ul>
+                </div>
+              )}
               {req.ticketFile ? (
 
                 <div className="flex flex-wrap items-center gap-3 rounded-xl border border-emerald-100 bg-emerald-50/70 p-3 dark:border-emerald-900 dark:bg-emerald-950/30">
