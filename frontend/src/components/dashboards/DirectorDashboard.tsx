@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
@@ -31,6 +30,7 @@ import {
   ClipboardList,
 } from "lucide-react";
 import api from "../../lib/api";
+import NotificationBell from "../ui/NotificationBell";
 import { TravelRequest } from "../../types";
 import { StatusBadge } from "../ui/Badges";
 import { useAuth } from "../../hooks/useAuth";
@@ -329,8 +329,8 @@ export default function DirectorDashboard() {
       {/* Dashboard header, statistics and notifications */}
       {!isPendingPage && !isAllRequestsPage && (
         <>
-          <section className="relative isolate flex min-h-[142px] flex-col justify-between gap-4 overflow-hidden rounded-2xl border border-[#DCE7F8] bg-gradient-to-r from-[#e8f3ff] via-[#f2f8ff] to-[#e1efff] px-5 py-4 sm:flex-row sm:items-center sm:px-7">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30">
+          <section className="relative isolate z-20 flex min-h-[142px] flex-col justify-between gap-4 rounded-2xl border border-[#DCE7F8] bg-gradient-to-r from-[#e8f3ff] via-[#f2f8ff] to-[#e1efff] px-5 py-4 sm:flex-row sm:items-center sm:px-7">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl opacity-30">
               <svg viewBox="0 0 1100 170" preserveAspectRatio="xMidYMid slice" className="h-full w-full">
                 <path d="M0 135 110 70 190 115 285 48 370 128 470 72 560 132 665 65 770 125 875 72 980 130 1100 82V170H0Z" fill="#DCE7F8" />
                 <path d="M420 58 Q510 12 600 66 T790 58 T950 48" fill="none" stroke="#8EAEF5" strokeWidth="2" strokeDasharray="5 8" />
@@ -365,6 +365,7 @@ export default function DirectorDashboard() {
                 <span>{isOnline ? "Online" : "Offline"}</span>
               </div>
               <div className="flex items-center justify-end gap-2">
+                <NotificationBell />
                 <button type="button" onClick={fetchData} className="inline-flex items-center gap-2 rounded-xl border border-white bg-white/90 px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-white">
                   <RefreshCw size={16} /> Refresh
                 </button>
