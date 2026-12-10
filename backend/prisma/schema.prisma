@@ -33,6 +33,9 @@ model TravelRequest {
   travelManagerId          String?
   ticketFile               String?
   ticketUploadedAt         DateTime?
+  ticketHash               String?
+  ticketData               Json?
+  ticketWarnings           String[]      @default([])
   employeeName             String
   department               String
   travelType               TravelType
