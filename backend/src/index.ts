@@ -18,7 +18,10 @@ const uploadsDirectory = path.resolve(process.cwd(), "uploads");
 
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: [
+  process.env.FRONTEND_URL || "http://localhost:5173",
+  "https://bulbulsaini.github.io",
+],
     credentials: true,
   })
 );
