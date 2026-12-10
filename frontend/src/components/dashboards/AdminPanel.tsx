@@ -2,9 +2,10 @@ import { useEffect, useState, ReactNode } from "react";
 import {
   Users, Search, Trash2, Edit3, ChevronDown, CheckCircle,
   XCircle, Clock, BarChart3, UserCheck, RefreshCw, X, Activity,
-  UserPlus, Bell, MapPin, Plane, FileSpreadsheet, FileText,
+  UserPlus, MapPin, Plane, FileSpreadsheet, FileText,
 } from "lucide-react";
 import api from "../../lib/api";
+import NotificationBell from "../ui/NotificationBell";
 import { User, Role, AdminStats, TravelRequest, RequestStatus } from "../../types";
 import { RoleBadge, StatusBadge } from "../ui/Badges";
 import { format } from "date-fns";
@@ -607,15 +608,7 @@ export default function AdminPanel({
         </div>
 
         <div className="flex items-center gap-2 mb-2">
-          {pendingUsers.length > 0 && (
-            <button
-              onClick={() => setTab("pending-users")}
-              className="flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 hover:bg-amber-100 px-3 py-2 rounded-md transition"
-            >
-              <Bell size={13} className="animate-pulse" />
-              {pendingUsers.length} Pending
-            </button>
-          )}
+          <NotificationBell onSelect={() => setTab("pending-users")} />
 
           <button
             onClick={handleRefresh}
