@@ -1,4 +1,3 @@
-
 import { Router } from "express";
 import { authenticate, authorize } from "../middleware/auth";
 
@@ -10,6 +9,7 @@ import {
   updateUserGrade,
   updateUserPlant,
   deleteUser,
+  resetUserPassword,
   getAllRequests,
   getPendingUsers,
   approveUser,
@@ -32,6 +32,7 @@ router.patch("/users/:id/department", updateUserDepartment);
 router.patch("/users/:id/grade", updateUserGrade);
 router.patch("/users/:id/plant", updateUserPlant);
 router.delete("/users/:id", deleteUser);
+router.patch("/users/:id/password", resetUserPassword);
 
 // Account approvals
 router.get("/pending-users", getPendingUsers);
