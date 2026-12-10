@@ -21,13 +21,13 @@ import {
   ClipboardList,
   Sun,
   Plane,
-  Bell,
   PlusCircle,
 } from "lucide-react";
 import { format, isValid } from "date-fns";
 import toast from "react-hot-toast";
 
 import api from "../../lib/api";
+import NotificationBell from "../ui/NotificationBell";
 import { TravelRequest } from "../../types";
 import { useAuth } from "../../hooks/useAuth";
 
@@ -234,9 +234,9 @@ export default function TravelManagerDashboard() {
       {/* Travel Manager dashboard overview */}
       {!isProcessPage && (
         <>
-          <section className="relative isolate min-h-[142px] overflow-hidden rounded-2xl border border-[#DCE7F8] bg-gradient-to-r from-[#F7FAFF] via-[#F0F5FF] to-[#E8F0FF] px-5 py-5 shadow-sm dark:border-blue-900/60 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 sm:px-7">
+          <section className="relative isolate z-20 min-h-[142px] rounded-2xl border border-[#DCE7F8] bg-gradient-to-r from-[#F7FAFF] via-[#F0F5FF] to-[#E8F0FF] px-5 py-5 shadow-sm dark:border-blue-900/60 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 sm:px-7">
             {/* Decorative route artwork */}
-            <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-2xl">
               <svg viewBox="0 0 1200 180" preserveAspectRatio="none" className="h-full w-full opacity-70">
                 <path d="M0 132 L150 45 L255 118 L390 58 L520 140 L670 48 L805 122 L930 52 L1080 128 L1200 68 V180 H0Z" fill="#DCE7F8" opacity=".38" />
                 <path d="M0 155 L175 88 L300 150 L455 88 L590 160 L760 82 L900 150 L1050 88 L1200 145 V180 H0Z" fill="#B8CCF3" opacity=".22" />
@@ -275,6 +275,7 @@ export default function TravelManagerDashboard() {
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
+                  <NotificationBell />
                   <button
                     type="button"
                     onClick={() => void fetchData()}
@@ -359,59 +360,8 @@ export default function TravelManagerDashboard() {
           </div>
 
         
-          {/* Notifications + live request status overview */}
-          <div className="grid grid-cols-1 items-stretch gap-3 xl:grid-cols-[0.82fr_1.18fr]">
-            <section className="h-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
-              <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F0F5FF] text-[#4F83F1] dark:bg-blue-400/10 dark:text-[#6B96E8]">
-                  <Bell size={18} />
-                </span>
-                <div className="min-w-0">
-                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Notifications</h2>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Live travel request updates</p>
-                </div>
-                <span className="ml-auto shrink-0 rounded-full bg-[#F0F5FF] px-2.5 py-1 text-[10px] font-semibold text-[#3F73DF] dark:bg-blue-400/10 dark:text-[#6B96E8]">
-                  {pending.length} new
-                </span>
-              </div>
-
-              {pending.length > 0 ? (
-                <div className="divide-y divide-slate-100 dark:divide-slate-800">
-                  {pending.slice(0, 2).map((request) => (
-                    <button
-                      key={request.id}
-                      type="button"
-                      onClick={() => selectTab("pending")}
-                      className="flex w-full items-center gap-2.5 px-3.5 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/70"
-                    >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-400/10 dark:text-amber-300">
-                        <Clock size={15} />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-xs font-semibold text-slate-800 dark:text-slate-100">
-                          {request.employeeName || "A travel request"} is awaiting processing.
-                        </span>
-                        <span className="mt-0.5 block truncate text-[11px] text-slate-500 dark:text-slate-400">
-                          {request.fromLocation || "—"} → {request.toLocation || "—"}
-                        </span>
-                      </span>
-                      <span className="shrink-0 text-slate-400">→</span>
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className="flex min-h-[104px] items-center gap-3 px-4 py-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-400/10 dark:text-emerald-300">
-                    <CheckCircle size={16} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-slate-800 dark:text-slate-100">You're all caught up!</p>
-                    <p className="mt-0.5 text-[11px] leading-4 text-slate-500 dark:text-slate-400">New requests will appear here when they are ready for processing.</p>
-                  </div>
-                </div>
-              )}
-            </section>
-
+          {/* Live request status overview */}
+          <div className="grid grid-cols-1 gap-3">
             <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
               <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
                 <div>
@@ -473,9 +423,9 @@ export default function TravelManagerDashboard() {
       {/* Processing page */}
       {isProcessPage && (
         <>
-          <div className="relative isolate flex min-h-[104px] flex-wrap items-center justify-between gap-4 overflow-hidden rounded-2xl border border-[#DCE7F8] bg-gradient-to-r from-[#F7FAFF] via-[#F0F5FF] to-[#E8F0FF] px-5 py-4 shadow-sm dark:border-blue-900/60 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 sm:px-6">
+          <div className="relative isolate z-20 flex min-h-[104px] flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#DCE7F8] bg-gradient-to-r from-[#F7FAFF] via-[#F0F5FF] to-[#E8F0FF] px-5 py-4 shadow-sm dark:border-blue-900/60 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950 sm:px-6">
             {/* Subtle travel-route decoration */}
-            <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-2xl">
               <svg viewBox="0 0 1000 130" preserveAspectRatio="none" className="h-full w-full opacity-60">
                 <path d="M360 38 C430 -5 500 8 560 42 S680 82 745 35 S875 8 960 44" fill="none" stroke="#6B96E8" strokeWidth="1.8" strokeDasharray="5 7" />
                 <path d="M0 105 L110 65 L210 108 L320 58 L430 112 L540 70 L650 112 L760 62 L870 108 L1000 68 V130 H0Z" fill="#DCE7F8" opacity=".28" />
@@ -499,6 +449,8 @@ export default function TravelManagerDashboard() {
               </div>
             </div>
 
+            <div className="relative flex items-center gap-2">
+              <NotificationBell />
             <button
               type="button"
               onClick={() => void fetchData()}
@@ -511,6 +463,7 @@ export default function TravelManagerDashboard() {
               />
               Refresh
             </button>
+            </div>
           </div>
 
           {/* Tabs */}
