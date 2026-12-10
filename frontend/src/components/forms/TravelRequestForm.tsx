@@ -323,6 +323,27 @@ const handleDeptChange = (dept: string) => {
       return;
     }
 
+    // Warn if these dates overlap an existing request.
+    try {
+      const { data } = await api.get("/travel/overlaps", {
+        params: { fromDate: form.fromDate, toDate: form.toDate, excludeId: editId || undefined },
+      });
+      if (data.length > 0) {
+        const list = data
+          .map(
+            (r: any) =>
+              `• ${r.fromLocation} → ${r.toLocation}, ${r.fromDate.slice(0, 10)} to ${r.toDate.slice(0, 10)}` +
+              (r.ticketFile ? " (ticket already uploaded)" : "")
+          )
+          .join("\n");
+        if (!window.confirm(`Warning: you already have travel on these dates:\n\n${list}\n\nSubmit anyway?`)) {
+          return;
+        }
+      }
+    } catch (error) {
+      console.warn("Could not check for overlapping dates.", error);
+    }
+
     setLoading(true);
 
     try {
