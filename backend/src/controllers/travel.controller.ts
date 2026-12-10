@@ -2,7 +2,8 @@ import { Request, Response } from "express";
 
 import { prisma } from "../lib/prisma";
 
-import { RequestStatus } from "@prisma/client";
+import { Prisma, RequestStatus } from "@prisma/client";
+import { findTicketWarnings, hashFile, readTicket } from "../lib/ticketCheck";
 
 import path from "path";
 
@@ -35,6 +36,41 @@ const getDepartmentHod = async (hodId: string, department: string) => {
   return hod && hod.role === "HOD" && normalize(hod.department) === normalize(department)
     ? hod
     : null;
+};
+
+// The user's other requests whose dates overlap the chosen dates.
+export const getOverlaps = async (req: Request, res: Response) => {
+  try {
+    const from = new Date(String(req.query.fromDate));
+    const to = new Date(String(req.query.toDate));
+    if (isNaN(from.getTime()) || isNaN(to.getTime())) {
+      return res.status(400).json({ error: "Please provide valid travel dates." });
+    }
+
+    const requests = await prisma.travelRequest.findMany({
+      where: {
+        employeeId: req.user!.userId,
+        status: { not: "REJECTED" },
+        fromDate: { lte: to },
+        toDate: { gte: from },
+        ...(req.query.excludeId ? { id: { not: String(req.query.excludeId) } } : {}),
+      },
+      select: {
+        fromDate: true,
+        toDate: true,
+        fromLocation: true,
+        toLocation: true,
+        status: true,
+        ticketFile: true,
+      },
+      orderBy: { fromDate: "asc" },
+    });
+
+    return res.json(requests);
+  } catch (err) {
+    console.error("Overlap check failed:", err);
+    return res.status(500).json({ error: "Server error" });
+  }
 };
 
 export const createRequest = async (req: Request, res: Response) => {
@@ -369,6 +405,8 @@ export const getRequestById = async (req: Request, res: Response) => {
         ...request,
         ticketFile: null,
         ticketUploadedAt: null,
+        ticketData: null,
+        ticketWarnings: [],
         travelManagerComment: null,
         travelManager: null,
       });
@@ -388,6 +426,8 @@ export const getRequestById = async (req: Request, res: Response) => {
         ...request,
         ticketFile: null,
         ticketUploadedAt: null,
+        ticketData: null,
+        ticketWarnings: [],
         travelManagerComment: null,
         travelManager: null,
       });
@@ -944,9 +984,23 @@ export const uploadTicket = async (req: Request, res: Response) => {
     }
 
     const fileUrl = `/uploads/tickets/${file.filename}`;
+    const hash = hashFile(file.path);
+    const data = await readTicket(file.path, file.mimetype);
+    const others = await prisma.travelRequest.findMany({
+      where: { id: { not: request.id }, status: { not: "REJECTED" }, ticketFile: { not: null } },
+      select: { employeeId: true, ticketHash: true, ticketData: true },
+    });
+    const ticketWarnings = findTicketWarnings(request, hash, data, others);
+
     const updated = await prisma.travelRequest.update({
       where: { id: request.id },
-      data: { ticketFile: fileUrl, ticketUploadedAt: new Date() },
+      data: {
+        ticketFile: fileUrl,
+        ticketUploadedAt: new Date(),
+        ticketHash: hash,
+        ticketData: data ?? Prisma.DbNull,
+        ticketWarnings,
+      },
     });
 
     // Remove the previous file only after the database points to the new upload.
@@ -957,7 +1011,11 @@ export const uploadTicket = async (req: Request, res: Response) => {
       }
     }
 
-    return res.json({ ticketFile: updated.ticketFile, ticketUploadedAt: updated.ticketUploadedAt });
+    return res.json({
+      ticketFile: updated.ticketFile,
+      ticketUploadedAt: updated.ticketUploadedAt,
+      ticketWarnings: updated.ticketWarnings,
+    });
   } catch (err) {
     removeNewFile();
     console.error("Ticket upload failed:", err);
