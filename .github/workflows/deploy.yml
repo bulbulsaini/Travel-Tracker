@@ -1,4 +1,3 @@
-
 name: Deploy Travel Tracker
 
 on:
@@ -35,7 +34,11 @@ jobs:
         working-directory: frontend
         env:
           GITHUB_PAGES: "true"
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: npm run build
+
+      - name: Support page refresh on app routes
+        run: cp frontend/dist/index.html frontend/dist/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
