@@ -5,6 +5,7 @@ import {
   Sun, CalendarDays, ArrowRight,
 } from "lucide-react";
 import api from "../../lib/api";
+import NotificationBell from "../ui/NotificationBell";
 import { TravelRequest } from "../../types";
 import { StatusBadge } from "../ui/Badges";
 import { useAuth } from "../../hooks/useAuth";
@@ -199,8 +200,8 @@ export default function HODDashboard() {
     <div className="min-w-0 w-full space-y-6">
       {/* Welcome banner - main dashboard only */}
       {dashTab === "dashboard" && (
-      <section className="relative isolate overflow-hidden rounded-2xl border border-[#DCE7F8] bg-gradient-to-r from-[#F0F5FF] via-[#F0F5FF] to-[#DCE7F8] px-5 py-5 shadow-sm sm:px-7 sm:py-6">
-        <div className="pointer-events-none absolute inset-0 -z-10 opacity-70">
+      <section className="relative isolate z-20 rounded-2xl border border-[#DCE7F8] bg-gradient-to-r from-[#F0F5FF] via-[#F0F5FF] to-[#DCE7F8] px-5 py-5 shadow-sm sm:px-7 sm:py-6">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl -z-10 opacity-70">
           <svg viewBox="0 0 1200 180" preserveAspectRatio="none" className="h-full w-full">
             <path d="M0 135 L110 65 L190 118 L310 30 L405 122 L520 58 L625 132 L760 48 L870 125 L990 35 L1100 112 L1200 60 L1200 180 L0 180 Z" fill="#C6D8F4" opacity=".38" />
             <path d="M0 155 L135 100 L250 145 L370 75 L485 150 L610 92 L735 150 L865 78 L990 145 L1110 90 L1200 130 L1200 180 L0 180 Z" fill="#A9C4EC" opacity=".22" />
@@ -234,6 +235,7 @@ export default function HODDashboard() {
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
+              <NotificationBell />
               <button
                 type="button"
                 onClick={() => void fetchData(true)}
