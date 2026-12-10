@@ -1,5 +1,5 @@
-
 import { Request, Response } from "express";
+import bcrypt from "bcryptjs";
 
 import { prisma } from "../lib/prisma";
 
@@ -254,6 +254,23 @@ export const updateUserPlant = async (req: Request, res: Response) => {
 
 // DELETE user
 // DELETE user
+export const resetUserPassword = async (req: Request, res: Response) => {
+  try {
+    const { password } = req.body;
+    if (typeof password !== "string" || password.length < 8) {
+      return res.status(400).json({ error: "Password must be at least 8 characters." });
+    }
+    await prisma.user.update({
+      where: { id: req.params.id },
+      data: { password: await bcrypt.hash(password, 10) },
+    });
+    return res.json({ message: "Password reset" });
+  } catch (err) {
+    console.error("Password reset failed:", err);
+    return res.status(500).json({ error: "Server error" });
+  }
+};
+
 export const deleteUser = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
