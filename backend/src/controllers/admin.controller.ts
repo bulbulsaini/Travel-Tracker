@@ -395,8 +395,16 @@ export const getAllRequests = async (req: Request, res: Response) => {
   try {
     const { status } = req.query;
 
-    const requests = await prisma.travelRequest.findMany({
-      where: status ? { status: status as any } : {},
+   where: status === "PENDING"
+  ? {
+      status: {
+        in: ["PENDING_HOD", "PENDING_DIRECTOR", "PENDING_TRAVEL_MANAGER"],
+      },
+    }
+  : status
+    ? { status: status as any }
+    : {}, const requests = await prisma.travelRequest.findMany({
+  
       include: {
         employee: {
           select: { name: true, email: true, department: true, grade: true },
