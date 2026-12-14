@@ -328,7 +328,7 @@ export default function AdminPanel({
   const [pendingUsers, setPendingUsers] = useState<User[]>([]);
   const [requests, setRequests] = useState<TravelRequest[]>([]);
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<RequestStatus | "ALL">("ALL");
+const [statusFilter, setStatusFilter] = useState<RequestStatus | "ALL" | "PENDING">("ALL");
   const [editModal, setEditModal] = useState<{
     user: User;
     field: EditField;
@@ -658,7 +658,7 @@ export default function AdminPanel({
                 accent: "#7c3aed",
                 footer: "All travel requests",
                 action: () => {
-                  setStatusFilter("ALL");
+                setStatusFilter("PENDING");
                   setTab("requests");
                 },
               },
@@ -1289,7 +1289,7 @@ export default function AdminPanel({
               <select
                 className="min-w-[170px] border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#5B8BEA] focus:ring-2 focus:ring-[#E7EFFD] dark:focus:ring-blue-900/40 transition text-gray-600 dark:text-gray-300"
                 value={statusFilter}
-                onChange={e => setStatusFilter(e.target.value as RequestStatus | "ALL")}
+               onChange={e => setStatusFilter(e.target.value as RequestStatus | "ALL" | "PENDING")}
               >
                 <option value="ALL">All Statuses</option>
                 <option value="PENDING_HOD">Pending HOD</option>
