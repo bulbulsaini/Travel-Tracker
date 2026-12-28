@@ -1,8 +1,8 @@
-
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
+import { prisma } from "./lib/prisma";
 
 import authRoutes from "./routes/auth.routes";
 import travelRoutes from "./routes/travel.routes";
@@ -18,16 +18,35 @@ const uploadsDirectory = path.resolve(process.cwd(), "uploads");
 
 app.use(
   cors({
+    // FRONTEND_URL may hold several sites separated by commas.
     origin: [
-  process.env.FRONTEND_URL || "http://localhost:5173",
-  "https://bulbulsaini.github.io",
-],
+      ...(process.env.FRONTEND_URL || "http://localhost:5173")
+        .split(",")
+        .map((url) => url.trim().replace(/\/+$/, ""))
+        .filter(Boolean),
+      "https://bulbulsaini.github.io",
+    ],
     credentials: true,
   })
 );
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Tickets are stored in the database. Older files on disk fall through to the static folder below.
+app.get("/uploads/tickets/:name", async (req, res, next) => {
+  try {
+    const file = await prisma.ticketFile.findUnique({ where: { id: path.parse(req.params.name).name } });
+    if (!file) return next();
+    res.setHeader("Content-Type", file.mimetype);
+    res.setHeader("Content-Disposition", "inline");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Cache-Control", "private, max-age=31536000, immutable");
+    return res.send(Buffer.from(file.data));
+  } catch (err) {
+    return next(err);
+  }
+});
 
 // Serve uploaded tickets and other uploaded files.
 app.use("/uploads", express.static(uploadsDirectory));
