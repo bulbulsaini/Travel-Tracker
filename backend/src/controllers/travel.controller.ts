@@ -4,6 +4,7 @@ import { prisma } from "../lib/prisma";
 
 import { Prisma, RequestStatus } from "@prisma/client";
 import { findTicketWarnings, hashFile, readTicket } from "../lib/ticketCheck";
+import { storeTicket } from "../lib/storage";
 
 import path from "path";
 
@@ -407,6 +408,7 @@ export const getRequestById = async (req: Request, res: Response) => {
         ticketUploadedAt: null,
         ticketData: null,
         ticketWarnings: [],
+        ticketHistory: [],
         travelManagerComment: null,
         travelManager: null,
       });
@@ -428,6 +430,7 @@ export const getRequestById = async (req: Request, res: Response) => {
         ticketUploadedAt: null,
         ticketData: null,
         ticketWarnings: [],
+        ticketHistory: [],
         travelManagerComment: null,
         travelManager: null,
       });
@@ -933,6 +936,11 @@ export const travelManagerAction = async (req: Request, res: Response) => {
         status: "APPROVED",
         travelManagerComment: comment,
         travelManagerProcessedAt: new Date(),
+        // Save the approved ticket in the request's ticket history.
+        ticketHistory: [
+          ...((request.ticketHistory as any[]) || []),
+          { file: request.ticketFile, uploadedAt: request.ticketUploadedAt, status: "APPROVED", at: new Date() },
+        ],
       },
     });
 
@@ -983,7 +991,7 @@ export const uploadTicket = async (req: Request, res: Response) => {
       return res.status(400).json({ error: "Ticket can only be uploaded after HOD and Director approval" });
     }
 
-    const fileUrl = `/uploads/tickets/${file.filename}`;
+
     const hash = hashFile(file.path);
     const data = await readTicket(file.path, file.mimetype);
     const others = await prisma.travelRequest.findMany({
@@ -991,6 +999,7 @@ export const uploadTicket = async (req: Request, res: Response) => {
       select: { employeeId: true, ticketHash: true, ticketData: true },
     });
     const ticketWarnings = findTicketWarnings(request, hash, data, others);
+    const fileUrl = await storeTicket(file);
 
     const updated = await prisma.travelRequest.update({
       where: { id: request.id },
@@ -1000,16 +1009,15 @@ export const uploadTicket = async (req: Request, res: Response) => {
         ticketHash: hash,
         ticketData: data ?? Prisma.DbNull,
         ticketWarnings,
+        // Keep every earlier ticket as history instead of deleting it.
+        ticketHistory: request.ticketFile
+          ? [
+              ...((request.ticketHistory as any[]) || []),
+              { file: request.ticketFile, uploadedAt: request.ticketUploadedAt, status: "REPLACED", at: new Date() },
+            ]
+          : (request.ticketHistory as any[]) || [],
       },
     });
-
-    // Remove the previous file only after the database points to the new upload.
-    if (request.ticketFile) {
-      const oldPath = path.join(__dirname, "../../uploads/tickets", path.basename(request.ticketFile));
-      try { if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath); } catch (cleanupError) {
-        console.warn("Could not remove previous ticket file:", cleanupError);
-      }
-    }
 
     return res.json({
       ticketFile: updated.ticketFile,
