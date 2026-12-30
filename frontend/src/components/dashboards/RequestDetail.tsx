@@ -725,6 +725,21 @@ export default function RequestDetail() {
                 </div>
 
               )}
+              {!!req.ticketHistory?.length && (
+                <div className="mt-3 rounded-xl border border-slate-200 p-3 dark:border-slate-700">
+                  <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">Ticket history</div>
+                  <ul className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
+                    {[...req.ticketHistory].reverse().map((h) => (
+                      <li key={h.file + h.at} className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs">
+                        <span className="text-slate-600 dark:text-slate-300">
+                          {h.status === "APPROVED" ? "Approved by Travel Manager" : "Replaced"} · {safeDate(h.at, "dd MMM yyyy, hh:mm a")}
+                        </span>
+                        <a href={new URL(h.file, ticketUrl || window.location.origin).toString()} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#3F73DF] hover:underline dark:text-blue-300">View</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
             </div>
 
