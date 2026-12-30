@@ -36,6 +36,7 @@ model TravelRequest {
   ticketHash               String?
   ticketData               Json?
   ticketWarnings           String[]      @default([])
+  ticketHistory            Json          @default("[]")
   employeeName             String
   department               String
   travelType               TravelType
@@ -82,4 +83,12 @@ enum RequestStatus {
   PENDING_TRAVEL_MANAGER
   APPROVED
   REJECTED
+}
+
+// Uploaded ticket files are stored in the database so they survive server restarts.
+model TicketFile {
+  id        String   @id @default(cuid())
+  mimetype  String
+  data      Bytes
+  createdAt DateTime @default(now())
 }
