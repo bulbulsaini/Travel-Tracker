@@ -56,6 +56,7 @@ export interface TravelRequest {
 
   ticketFile?: string | null;
   ticketWarnings?: string[];
+  ticketHistory?: { file: string; uploadedAt?: string | null; status: "REPLACED" | "APPROVED"; at: string }[];
   ticketUploadedAt?: string | null;
 
   hodComment?: string | null;
